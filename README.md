@@ -10,9 +10,9 @@ Raw CSVs are loaded into Snowflake, modelled with dbt into a star schema, and
 
 reported in Power BI. The focus is revenue and delivery performance: did orders
 
-arrive when promised? This was inspired by YOUR\_COLES\_STORY (one sentence about
+arrive when promised? At Coles, I checked incoming deliveries against what was ordered and expected, 
 
-the delivery checks you did at Coles).
+and this project applies the same question to data: did each order arrive complete and on time?
 
 
 
@@ -82,13 +82,13 @@ Source: \[Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/data
 
 |-------------|--------------------------------|-------------|
 
-| orders      | olist\_orders\_dataset.csv       | YOUR\_COUNT  |
+| orders      | olist\_orders\_dataset.csv       | 99441  |
 
-| order\_items | olist\_order\_items\_dataset.csv  | YOUR\_COUNT  |
+| order\_items | olist\_order\_items\_dataset.csv  | 112650  |
 
-| customers   | olist\_customers\_dataset.csv    | YOUR\_COUNT  |
+| customers   | olist\_customers\_dataset.csv    | 99441  |
 
-| products    | olist\_products\_dataset.csv     | YOUR\_COUNT  |
+| products    | olist\_products\_dataset.csv     | 32951  |
 
 
 
