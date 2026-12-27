@@ -25,34 +25,28 @@ and this project applies the same question to data: did each order arrive comple
 \## Architecture
 
 
-
 ```
 
 Kaggle CSVs (Olist)
 
-&#x20;  │
-
-&#x20;  ▼
+  │
+  ▼
 
 Snowflake RAW schema        (data loaded untouched)
 
-&#x20;  │
+ │
+ ▼
 
-&#x20;  ▼
+dbt staging models          (clean, rename, cast)   → views    
 
-dbt staging models          (clean, rename, cast)   → views    \[in progress]
+ │
+ ▼
 
-&#x20;  │
+dbt marts: star schema      (fact + dimensions)     → tables   
+ │
+ ▼
 
-&#x20;  ▼
-
-dbt marts: star schema      (fact + dimensions)     → tables   \[planned]
-
-&#x20;  │
-
-&#x20;  ▼
-
-Power BI dashboard          (revenue, late deliveries)          \[planned]
+Power BI dashboard          (revenue, late deliveries)          
 
 ```
 
@@ -108,17 +102,17 @@ retail-sales-pipeline/
 
 └── retail\_pipeline/          # dbt project
 
-&#x20;   ├── dbt\_project.yml
+  ├── dbt\_project.yml
 
-&#x20;   ├── models/
+  ├── models/
 
-&#x20;   ├── tests/
+  ├── tests/
 
-&#x20;   ├── macros/
+  ├── macros/
 
-&#x20;   ├── seeds/
+  ├── seeds/
 
-&#x20;   └── snapshots/
+  └── snapshots/
 
 ```
 
@@ -188,31 +182,31 @@ Snowflake is retiring password-only sign-in, so dbt connects with an RSA key pai
 
 3\. Set up Python and dbt:
 
-&#x20;  ```bash
+  ```bash
 
-&#x20;  python -m venv .venv
+python -m venv .venv
 
-&#x20;  source .venv/Scripts/activate      # Windows (Git Bash)
+source .venv/Scripts/activate      # Windows (Git Bash)
 
-&#x20;  # source .venv/bin/activate        # macOS / Linux
+# source .venv/bin/activate        # macOS / Linux
 
-&#x20;  pip install dbt-snowflake
+pip install dbt-snowflake
 
-&#x20;  ```
+  ```
 
 4\. Create `\~/.dbt/profiles.yml` with a `retail\_pipeline` profile (type `snowflake`,
 
-&#x20;  key-pair authentication, database `RETAIL\_DB`, warehouse `RETAIL\_WH`, schema `ANALYTICS`).
+ key-pair authentication, database `RETAIL\_DB`, warehouse `RETAIL\_WH`, schema `ANALYTICS`).
 
 5\. Test the connection:
 
-&#x20;  ```bash
+ ```bash
 
-&#x20;  cd retail\_pipeline
+  cd retail\_pipeline
 
-&#x20;  dbt debug
+  dbt debug
 
-&#x20;  ```
+  ```
 
 
 
